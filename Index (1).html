@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fortune Cookie App</title>
+  <style>
+    /* Background Gradient + Animation */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+    }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Card Style */
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      text-align: center;
+      max-width: 400px;
+      width: 90%;
+      box-shadow: 0px 6px 20px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    h1 {
+      color: #ff6600;
+    }
+
+    /* Emoji Cookie */
+    .cookie {
+      font-size: 80px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      display: inline-block;
+    }
+    .cookie:active {
+      transform: scale(0.9) rotate(10deg);
+    }
+
+    /* Attractive Fortune Text */
+    .fortune {
+      margin-top: 20px;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      line-height: 1.5;
+      background: linear-gradient(45deg, #ff6600, #ff1493, #00c3ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+      animation: glow 1.5s infinite alternate, bounceIn 1s;
+      min-height: 60px;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.5); opacity: 0; }
+      70% { transform: scale(1.1); opacity: 1; }
+      100% { transform: scale(1); }
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 8px #ff6600, 0 0 12px #ff1493; }
+      to { text-shadow: 0 0 20px #00c3ff, 0 0 25px #ff6600; }
+    }
+
+    /* Buttons */
+    .btns {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    button {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 20px;
+      background: #ff6600;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+      font-size: 14px;
+    }
+    button:hover {
+      background: #e65c00;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      h1 { font-size: 20px; }
+      .fortune { font-size: 18px; }
+      .cookie { font-size: 60px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🥠 Fortune Cookie</h1>
+    <p>Tap the cookie to crack it & see your fortune!</p>
+    <div class="cookie" onclick="openCookie()">🥠</div>
+    <div class="fortune" id="fortune"></div>
+
+    <div class="btns">
+      <button onclick="shareFortune()">📤 Share</button>
+      <button onclick="saveFortune()">⭐ Save</button>
+      <button onclick="showFavorites()">📚 Favorites</button>
+    </div>
+  </div>
+
+  <script>
+    const fortunes = [
+      "🌟 You will achieve great success soon! | 🌟 Tum jald hi bada safal hogo!",
+      "💰 A surprise financial gain is on the way. | 💰 Ek achanak dhan-labh aa raha hai!",
+      "❤️ Love is closer than you think. | ❤️ Pyaar tumhare paas hi hai!",
+      "🚀 A new opportunity will change your life. | 🚀 Nayi opportunity tumhari zindagi badal degi!",
+      "😂 Laughter is the best medicine, keep smiling! | 😂 Hansi sabse badi dawai hai!",
+      "🎯 Stay focused, your hard work will pay off. | 🎯 Mehnat rang layegi!",
+      "🌍 A journey to new places is ahead. | 🌍 Nayi yatra shuru hone wali hai!",
+      "🕊️ Peace comes when you let go of stress. | 🕊️ Shanti tab aati hai jab stress chhod do!"
+    ];
+
+    let usedFortunes = [];
+    let favorites = [];
+    let typingTimeout;
+
+    function typeWriter(text, i) {
+      clearTimeout(typingTimeout);
+      if (i < text.length) {
+        document.getElementById("fortune").innerHTML = text.substring(0, i+1);
+        typingTimeout = setTimeout(() => typeWriter(text, i + 1), 40);
+      }
+    }
+
+    function openCookie() {
+      if (usedFortunes.length === fortunes.length) usedFortunes = [];
+      let fortune;
+      do {
+        fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+      } while (usedFortunes.includes(fortune));
+      usedFortunes.push(fortune);
+
+      document.getElementById("fortune").innerHTML = "";
+      typeWriter(fortune, 0);
+
+      launchConfetti();
+    }
+
+    function launchConfetti() {
+      for (let i = 0; i < 30; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = `hsl(${Math.random() * 360}, 100%, 50%)`;
+        confetti.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => { confetti.remove(); }, 5000);
+      }
+    }
+
+    function shareFortune() {
+      const fortune = document.getElementById("fortune").innerText;
+      if (!fortune) return alert("Open a cookie first!");
+      const shareText = encodeURIComponent("🥠 My Fortune: " + fortune);
+      window.open(`https://wa.me/?text=${shareText}`, "_blank");
+    }
+
+    function saveFortune() {
+      const fortune = document.getElementById("fortune").innerText;
+      if (!fortune) return alert("Open a cookie first!");
+      if (!favorites.includes(fortune)) {
+        favorites.push(fortune);
+        alert("⭐ Fortune saved!");
+      } else {
+        alert("Already in favorites!");
+      }
+    }
+
+    function showFavorites() {
+      if (favorites.length === 0) {
+        alert("No favorites saved yet!");
+      } else {
+        alert("📚 Your Favorites:\n\n" + favorites.join("\n\n"));
+      }
+    }
+  </script>
+</body>
+</html>

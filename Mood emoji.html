@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mood App Pro</title>
+<style>
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;font-family:'Roboto',sans-serif;transition:background 0.5s;text-align:center;}
+h1{color:#fff;margin-bottom:20px;font-size:2rem;}
+#emoji{font-size:4rem;margin:20px;}
+button, select{padding:10px 20px;margin:10px;border:none;border-radius:8px;cursor:pointer;font-size:1rem;}
+</style>
+</head>
+<body>
+<h1>Choose Your Mood 🎨</h1>
+<div id="emoji">😎</div>
+<select id="mood">
+<option value="">--Select Mood--</option>
+<option value="happy">Happy</option>
+<option value="sad">Sad</option>
+<option value="energetic">Energetic</option>
+<option value="calm">Calm</option>
+</select>
+<button onclick="setMood()">Apply Mood</button>
+<p id="msg" style="color:#fff;font-size:1.2rem;"></p>
+
+<script>
+const moods = {
+  happy:{bg:'linear-gradient(135deg,#fddb92,#d1fdff)',emoji:'😄',text:'You look happy today!'},
+  sad:{bg:'linear-gradient(135deg,#2c3e50,#4ca1af)',emoji:'😢',text:'It\'s okay to feel sad sometimes.'},
+  energetic:{bg:'linear-gradient(135deg,#ff416c,#ff4b2b)',emoji:'⚡',text:'You are full of energy!'},
+  calm:{bg:'linear-gradient(135deg,#83a4d4,#b6fbff)',emoji:'😌',text:'Stay calm and relaxed.'}
+};
+function setMood(){
+  const m = document.getElementById('mood').value;
+  if(!m){alert('Select a mood!');return;}
+  document.body.style.background = moods[m].bg;
+  document.getElementById('emoji').innerText = moods[m].emoji;
+  document.getElementById('msg').innerText = moods[m].text;
+}
+</script>
+</body>
+</html>

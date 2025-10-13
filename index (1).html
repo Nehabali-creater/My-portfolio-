@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neha Bali | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #ff6f61;
+            --bg-light: #f4f4f4;
+            --bg-dark: #121212;
+            --text-light: #121212;
+            --text-dark: #f4f4f4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            transition: 0.3s;
+        }
+
+        body.dark-mode {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        /* Navbar */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            z-index: 1000;
+        }
+
+        nav h1 {
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .toggle-mode {
+            cursor: pointer;
+            background-color: #fff;
+            color: var(--primary-color);
+            border: none;
+            padding: 0.4rem 0.8rem;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(120deg, #ff6f61, #ffb88c);
+            animation: bgAnim 8s infinite alternate;
+        }
+
+        @keyframes bgAnim {
+            0% {background: linear-gradient(120deg, #ff6f61, #ffb88c);}
+            50% {background: linear-gradient(120deg, #6a11cb, #2575fc);}
+            100% {background: linear-gradient(120deg, #ff6f61, #ffb88c);}
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            animation: fadeIn 2s ease forwards;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            animation: fadeIn 2s ease forwards 0.5s;
+        }
+
+        .hero button {
+            margin-top: 2rem;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            background-color: #fff;
+            color: var(--primary-color);
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .hero button:hover {
+            background-color: #f0f0f0;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        /* About Section */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .about {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .about img {
+            width: 250px;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .about-text {
+            max-width: 600px;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Skills Section */
+        .skills {
+            max-width: 800px;
+            margin: auto;
+        }
+
+        .skill {
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            margin-bottom: 0.3rem;
+            font-weight: 500;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 20px;
+            background-color: #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            width: 0%;
+            background-color: var(--primary-color);
+            border-radius: 10px;
+            transition: 1s ease-in-out;
+        }
+
+        /* Projects Section */
+        .projects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .project-card {
+            width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            background-color: #fff;
+            color: var(--text-light);
+        }
+
+        body.dark-mode .project-card {
+            background-color: #1e1e1e;
+            color: var(--text-dark);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .project-card .project-info {
+            padding: 1rem;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-card .project-info h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card .project-info p {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card .project-info a {
+            text-decoration: none;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Contact Section */
+        .contact-form {
+            max-width: 500px;
+            margin: auto;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.6rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: transparent;
+            color: inherit;
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 0.6rem;
+            border: none;
+            border-radius: 5px;
+            background-color: var(--primary-color);
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--primary-color);
+            color: #fff;
+            margin-top: 2rem;
+        }
+
+        /* Responsive */
+        @media(max-width:768px) {
+            .about {flex-direction: column;}
+            nav ul {flex-direction: column; gap: 1rem;}
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <h1>Neha Bali</h1>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <button class="toggle-mode">Light/Dark</button>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h2>Hi, I'm Neha Bali</h2>
+        <p>Aspiring Web Developer | Frontend Enthusiast</p>
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="about">
+            <img src="https://via.placeholder.com/250" alt="Profile Image">
+            <div class="about-text">
+                <h2>About Me</h2>
+                <p>Hello! I’m Neha Bali, a passionate web developer with skills in HTML, CSS, JavaScript, and Responsive Design. I love building interactive and user-friendly web applications that solve real-world problems.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <h2 style="text-align:center;margin-bottom:2rem;">My Skills</h2>
+        <div class="skills">
+            <div class="skill">
+                <div class="skill-name">HTML</div>
+                <div class="skill-bar"><div class="skill-progress" data-progress="90%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">CSS</div>
+                <div class="skill-bar"><div class="skill-progress" data-progress="85%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-bar"><div class="skill-progress" data-progress="70%"></div></div>
+            </div>
+            <div class="skill">
+                <div class="skill-name">Responsive Design</div>
+                <div class="skill-bar"><div class="skill-progress" data-progress="80%"></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <h2 style="text-align:center;margin-bottom:2rem;">My Projects</h2>
+        <div class="projects">
+            <div class="project-card">
+                <img src="https://via.placeholder.com/300x200" alt="To-do App">
+                <div class="project-info">
+                    <h3>Advanced To-do App</h3>
+                    <p>Add/Delete tasks, localStorage, deadline alerts.</p>
+                    <a href="#">Live Demo</a> | <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/300x200" alt="Weather App">
+                <div class="project-info">
+                    <h3>Weather + News Dashboard</h3>
+                    <p>City weather + news integration using APIs.</p>
+                    <a href="#">Live Demo</a> | <a href="#">GitHub</a>
+                </div>
+            </div>
+            <div class="project-card">
+                <img src="https://via.placeholder.com/300x200" alt="E-commerce Clone">
+                <div class="project-info">
+                    <h3>Mini E-commerce Clone</h3>
+                    <p>Product cards, add to cart, responsive grid.</p>
+                    <a href="#">Live Demo</a> | <a href="#">GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <h2 style="text-align:center;margin-bottom:2rem;">Contact Me</h2>
+        <div class="contact-form">
+            <form id="contactForm">
+                <input type="text" placeholder="Your Name" id="name" required>
+                <input type="email" placeholder="Your Email" id="email" required>
+                <textarea placeholder="Your Message" id="message" rows="5" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Neha Bali | All Rights Reserved
+    </footer>
+
+    <!-- JS -->
+    <script>
+        // Dark/Light Mode Toggle
+        const toggleBtn = document.querySelector('.toggle-mode');
+        toggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+        });
+
+        // Animate Skills Progress
+        const skills = document.querySelectorAll('.skill-progress');
+        window.addEventListener('scroll', () => {
+            const triggerBottom = window.innerHeight;
+            skills.forEach(skill => {
+                const skillTop = skill.getBoundingClientRect().top;
+                if(skillTop < triggerBottom){
+                    skill.style.width = skill.getAttribute('data-progress');
+                }
+            });
+        });
+
+        // Contact Form Validation + Alert
+        const contactForm = document.getElementById('contactForm');
+        contactForm.addEventListener('submit', (e)=>{
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+            if(!name || !email || !message){
+                alert("Please fill all fields!");
+                return;
+            }
+            // Here you can add Google Sheets integration code
+            alert("Message sent successfully!");
+            contactForm.reset();
+        });
+    </script>
+</body>
+</html>
